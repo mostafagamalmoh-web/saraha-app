@@ -25,11 +25,6 @@ export const authorization = (accessRole = []) => {
     });
     req.user = user;
     req.decode = decode;
-    // console.log({
-    //   accessRole,
-    //   role: req.user.role,
-    //   result: accessRole.includes(req.user.role),
-    // });
 
     if (!accessRole.includes(req.user.role)) {
       return next(new Error("Not authorized account", { cause: 403 }));
@@ -50,11 +45,7 @@ export const auth = ({
     });
     req.user = user;
     req.decode = decode;
-    // console.log({
-    //   accessRole,
-    //   role: req.user.role,
-    //   result: accessRole.includes(req.user.role),
-    // });
+
     if (!accessRole.includes(req.user.role)) {
       return next(new Error("Not authorized account", { cause: 403 }));
     }

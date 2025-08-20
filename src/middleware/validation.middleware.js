@@ -46,20 +46,17 @@ export const generalFields = {
 
 export const validation = (schema) => {
   return asyncHandler(async (req, res, next) => {
-    // console.log(schema);
-    // console.log(Object.keys(schema));
+  
     const validationError = [];
     for (const kye of Object.keys(schema)) {
-      // we used here for og because if we updated validate form validate to validateAsync ## for of waiting async ## not like for each
       const validationResult = schema[kye].validate(req[kye], {
         abortEarly: false,
-      }); // if return with key error i have error   // {abortEarly:false} => default true => true mean => Return when you discover the first error
+      }); 
       if (validationResult.error) {
         validationError.push(validationResult.error?.details);
       }
     }
     if (validationError.length) {
-      //  return next(new Error(validationError)) // return => [object object , object object] 😂😂
       return res.status(400).json({
         error_message: "validation error",
         error: validationError,
@@ -68,27 +65,3 @@ export const validation = (schema) => {
     return next();
   });
 };
-
-// export const validationBody = (schema)=>{
-//      return asyncHandler(async (req, res, next) => {
-//   const validationResult = schema.validate(req.body, {
-//     abortEarly: false,
-//   }); // if return with key error i have error   // {abortEarly:false} => default true => true mean => Return when you discover the first error
-//   if (validationResult.error) {
-//     return successResponse({ res, data: { validationResult } });
-//   }
-//   return next()
-// });
-// }
-
-// export const validationQuery = (schema)=>{
-//      return asyncHandler(async (req, res, next) => {
-//   const validationResult = schema.validate(req.query, {
-//     abortEarly: false,
-//   }); // if return with key error i have error   // {abortEarly:false} => default true => true mean => Return when you discover the first error
-//   if (validationResult.error) {
-//     return successResponse({ res, data: { validationResult } });
-//   }
-//   return next()
-// });
-// }

@@ -57,11 +57,6 @@ export const getMessageById = asyncHandler(async (req, res, next) => {
       new Error("in-valid messageId or this message is deleted", { cause: 404 })
     );
   }
-  // 🔴 check if this user authorized to access this message or not 🔴 \\
-  /*  I put this if condition here 
-      because I want to separate the existence check from the authorization check, 
-      so I can return a 404 if the message doesn’t exist and a 403 if the user isn’t allowed to access it
-  */
   if (message.receivedBy.toString() !== req.user._id.toString()) {
     return next(
       new Error("you are not authorized to access this message", { cause: 403 })

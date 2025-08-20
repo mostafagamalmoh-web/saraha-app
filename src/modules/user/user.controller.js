@@ -3,14 +3,12 @@ import { tokenTypeEnum } from "../../utils/security/token.security.js";
 import { endPoint } from "./authorization.user.js";
 import { validation } from "../../middleware/validation.middleware.js";
 import { Router } from "express";
-// import {fileValidators,localFileUpload,} from "../../utils/multer/local.multer.js";
 import { cloudFileUpload, fileValidators } from "../../utils/multer/cloud.multer.js";
 import * as userService from "./user.service.js";
 import * as userValidation from "./user.validation.js";
 const router = Router({caseSensitive:true ,strict:true})
 
 router.get("/", auth({ accessRole: endPoint.profile }), userService.profile);
-router.get("/public", userService.allProfile);
 
 router.get(
   "/:profileId/sheared-profile",

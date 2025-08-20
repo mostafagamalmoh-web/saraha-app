@@ -14,9 +14,6 @@ import { OAuth2Client } from "google-auth-library";
 import { emailEvent } from "../../utils/Event/email.event.js";
 import * as DBService from "../../DB/db.service.js";
 import { nanoidValidation } from "./auth.validation.js";
-
-// method to work in asyncHandler must have ## async (req , res ,next) ## .
-
 // Signup and login System
 
 export const signup = asyncHandler(async (req, res, next) => {
@@ -84,7 +81,7 @@ async function verify(idToken) {
   const client = new OAuth2Client();
   const ticket = await client.verifyIdToken({
     idToken,
-    audience: process.env.WEB_CLIENT_ID, //.split(" "),
+    audience: process.env.WEB_CLIENT_ID,
   });
   const payload = ticket.getPayload();
   return payload;

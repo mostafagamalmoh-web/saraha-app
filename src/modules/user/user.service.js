@@ -32,22 +32,6 @@ export const profile = asyncHandler(async (req, res, next) => {
   user.phone = await decrypt({ cipherText: req.user.phone });
   return successResponse({ res, data: user });
 });
-// get all profiles
-export const allProfile = asyncHandler(async (req, res, next) => {
-  const users = await DBService.find({
-    model: UserModel,
-    select: "_id firstName lastName gender createdAt updatedAt cover",
-    populate: [
-      {
-        path: "messages",
-      },
-    ],
-  });
-  if (!users || users.length === 0) {
-    return res.status(404).json({ message: "No users found 😢" });
-  }
-  return successResponse({ res, data: users });
-});
 // sheared profile
 export const shearProfile = asyncHandler(async (req, res, next) => {
   const { profileId } = req.params;
@@ -78,12 +62,6 @@ export const updatePassword = asyncHandler(async (req, res, next) => {
   ) {
     return next(new Error("Incorrect current password"));
   }
-
-  // for (const hash of req.user.olePasswordList || []) {
-  //   if ((await comparHash({ plaintext: password, hashValue: hash }))) {
-  //   return next(new Error("user have used this password before"));
-  // }
-  // }
 
   const hashPassword = await generateHash({ plaintext: password });
   const user = await DBService.updateOne({

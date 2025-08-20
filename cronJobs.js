@@ -7,9 +7,7 @@ cron.schedule("0 */2 * * *", async () => {
     const result = await RevokeTokenModel.deleteMany({
       expiresAccessDate: { $lt: currentUnixTime },
     });
-    // console.log(`🧹 CronJob: Deleted ${result.deletedCount} expired tokens`);
-
   } catch (err) {
-    // console.error("❌ CronJob Error:", err.message);
+    console.error("❌ CronJob Error:", err.message);
   }
 });

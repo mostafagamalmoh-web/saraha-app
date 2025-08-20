@@ -17,7 +17,6 @@ export const sendMessages = {
       originalname: generalFields.file.originalname,
       encoding: generalFields.file.encoding,
       mimetype: generalFields.file.mimetype.valid(...Object.values(fileValidators.image)),
-      // finalPath: generalFields.file.finalPath,
       destination: generalFields.file.destination,
       filename: generalFields.file.filename,
       path: generalFields.file.path,
